@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Menu
@@ -55,7 +56,8 @@ fun PantallaPrincipal(
     relatos: List<Relato>,
     snackbarHostState: SnackbarHostState,
     onRelatoClick: (Relato) -> Unit,
-    onAnadirClick: () -> Unit
+    onAnadirClick: () -> Unit,
+    onCerrarSesion: () -> Unit
 ) {
     var filtro by rememberSaveable { mutableStateOf("Todas") }
 
@@ -72,6 +74,11 @@ fun PantallaPrincipal(
                 navigationIcon = {
                     IconButton(onClick = {}) {
                         Icon(Icons.Default.Menu, contentDescription = "Menú")
+                    }
+                },
+                actions = {
+                    IconButton(onClick = onCerrarSesion) {
+                        Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Cerrar sesión")
                     }
                 }
             )
@@ -158,6 +165,7 @@ fun PantallaPrincipalPreview() {
         relatos = RelatoRepository.getRelatos(),
         snackbarHostState = remember { SnackbarHostState() },
         onRelatoClick = {},
-        onAnadirClick = {}
+        onAnadirClick = {},
+        onCerrarSesion = {}
     )
 }
