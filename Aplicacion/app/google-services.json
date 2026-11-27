@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "487979015938",
+    "project_id": "spookbites-741b2",
+    "storage_bucket": "spookbites-741b2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:487979015938:android:e2493dbf32e667a15d2c1b",
+        "android_client_info": {
+          "package_name": "com.example.spookbites"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbi5BDL6ydEp7vUOM5pEm6exNiKCIq5Jg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
