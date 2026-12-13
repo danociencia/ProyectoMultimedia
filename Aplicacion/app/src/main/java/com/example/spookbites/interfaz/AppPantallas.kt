@@ -231,7 +231,6 @@ fun AppPantallas(
                     composable(Rutas.MIS_RELATOS) {
                         PantallaPrincipal(
                             relatos = uiState.relatos,
-                            aviso = null,
                             onRelatoClick = { relato ->
                                 navController.navigate(Rutas.detalle(relato.id, editable = true))
                             }
@@ -241,7 +240,6 @@ fun AppPantallas(
                     composable(Rutas.COMUNIDAD) {
                         PantallaPrincipal(
                             relatos = uiState.relatosComunidad,
-                            aviso = "Relatos de la comunidad, iguales para todos los usuarios. Solo se pueden leer.",
                             onRelatoClick = { relato ->
                                 navController.navigate(Rutas.detalle(relato.id, editable = false))
                             }

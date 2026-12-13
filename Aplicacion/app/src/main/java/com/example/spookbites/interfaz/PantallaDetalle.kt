@@ -112,14 +112,6 @@ fun PantallaDetalle(
                     Text("Eliminar")
                 }
             }
-        } else {
-            Text(
-                "Relato de la comunidad: solo se puede leer",
-                fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.secondary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
-            )
         }
     }
 }
@@ -128,8 +120,8 @@ fun PantallaDetalle(
 @Composable
 fun PantallaDetallePreview() {
     PantallaDetalle(
-        relato = RelatoRepository.getRelatosComunidad()[0],
-        editable = false,
+        relato = RelatoRepository.getRelatos()[0],
+        editable = true,
         onEditar = {},
         onBorrar = {}
     )
