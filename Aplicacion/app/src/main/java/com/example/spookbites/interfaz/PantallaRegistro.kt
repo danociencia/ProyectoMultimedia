@@ -62,3 +62,70 @@ fun PantallaRegistro(
         IconButton(onClick = onVolver, modifier = Modifier.align(Alignment.Start)) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver al inicio de sesión")
         }
+
+        Text("Crear cuenta", fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 30.sp)
+
+        FormField(
+            value = email,
+            onValueChange = { email = it },
+            label = "Correo electrónico",
+            error = if (mostrarErrores) errorEmail else null
+        )
+        OutlinedTextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text("Contraseña") },
+            singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            isError = mostrarErrores && errorPassword != null,
+            supportingText = if (mostrarErrores && errorPassword != null) {
+                { Text(errorPassword) }
+            } else {
+                null
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = repetir,
+            onValueChange = { repetir = it },
+            label = { Text("Repetir contraseña") },
+            singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            isError = mostrarErrores && errorRepetir != null,
+            supportingText = if (mostrarErrores && errorRepetir != null) {
+                { Text(errorRepetir) }
+            } else {
+                null
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Button(
+            onClick = {
+                if (errorEmail == null && errorPassword == null && errorRepetir == null) {
+                    onRegistrar(email.trim(), password)
+                } else {
+                    mostrarErrores = true
+                }
+            },
+            enabled = !cargando,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            if (cargando) {
+                CircularProgressIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.background)
+            } else {
+                Text("Registrarme")
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PantallaRegistroPreview() {
+    PantallaRegistro(
+        cargando = false,
+        onRegistrar = { _, _ -> },
+        onVolver = {}
+    )
+}

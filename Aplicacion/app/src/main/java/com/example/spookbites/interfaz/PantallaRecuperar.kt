@@ -80,3 +80,15 @@ fun PantallaRecuperar(
                 Text("Enviar enlace")
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PantallaRecuperarPreview() {
+    PantallaRecuperar(
+        cargando = false,
+        onEnviar = {},
+        onVolver = {}
+    )
+}
