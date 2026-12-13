@@ -39,7 +39,7 @@ fun PantallaInicio(
             modifier = Modifier.padding(horizontal = 16.dp)
         )
         Text(
-            "Terror de un bocado",
+            "¡Terror en tu movil!",
             fontStyle = FontStyle.Italic,
             color = Color.Gray,
             modifier = Modifier.padding(horizontal = 16.dp)
