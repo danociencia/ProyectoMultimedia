@@ -42,6 +42,7 @@ import com.example.spookbites.model.Relato
 @Composable
 fun PantallaDetalle(
     relato: Relato,
+    editable: Boolean,
     onEditar: () -> Unit,
     onBorrar: () -> Unit
 ) {
@@ -93,22 +94,32 @@ fun PantallaDetalle(
             )
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-            horizontalArrangement = Arrangement.End
-        ) {
-            OutlinedButton(onClick = onEditar) {
-                Icon(Icons.Default.Edit, contentDescription = null)
-                Text("Editar")
-            }
-            Spacer(modifier = Modifier.width(8.dp))
-            Button(
-                onClick = onBorrar,
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+        if (editable) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                horizontalArrangement = Arrangement.End
             ) {
-                Icon(Icons.Default.Delete, contentDescription = null)
-                Text("Eliminar")
+                OutlinedButton(onClick = onEditar) {
+                    Icon(Icons.Default.Edit, contentDescription = null)
+                    Text("Editar")
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Button(
+                    onClick = onBorrar,
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                ) {
+                    Icon(Icons.Default.Delete, contentDescription = null)
+                    Text("Eliminar")
+                }
             }
+        } else {
+            Text(
+                "Relato de la comunidad: solo se puede leer",
+                fontSize = 13.sp,
+                color = MaterialTheme.colorScheme.secondary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
+            )
         }
     }
 }
@@ -117,7 +128,8 @@ fun PantallaDetalle(
 @Composable
 fun PantallaDetallePreview() {
     PantallaDetalle(
-        relato = RelatoRepository.getRelatos()[0],
+        relato = RelatoRepository.getRelatosComunidad()[0],
+        editable = false,
         onEditar = {},
         onBorrar = {}
     )

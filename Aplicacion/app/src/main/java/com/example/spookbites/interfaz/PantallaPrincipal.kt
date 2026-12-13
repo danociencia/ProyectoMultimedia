@@ -42,6 +42,7 @@ import com.example.spookbites.model.TipoRelato
 @Composable
 fun PantallaPrincipal(
     relatos: List<Relato>,
+    aviso: String?,
     onRelatoClick: (Relato) -> Unit
 ) {
     var filtro by rememberSaveable { mutableStateOf("Todas") }
@@ -70,6 +71,16 @@ fun PantallaPrincipal(
             }
         }
         LazyColumn(contentPadding = PaddingValues(bottom = 80.dp)) {
+            if (aviso != null) {
+                item {
+                    Text(
+                        text = aviso,
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.secondary,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                    )
+                }
+            }
             items(relatosFiltrados, key = { it.id }) { relato ->
                 RelatoCard(relato = relato, onClick = { onRelatoClick(relato) })
             }
@@ -120,7 +131,8 @@ fun RelatoCard(relato: Relato, onClick: () -> Unit) {
 @Composable
 fun PantallaPrincipalPreview() {
     PantallaPrincipal(
-        relatos = RelatoRepository.getRelatos(),
+        relatos = RelatoRepository.getRelatosComunidad(),
+        aviso = "Relatos de la comunidad. Solo se pueden leer.",
         onRelatoClick = {}
     )
 }

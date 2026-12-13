@@ -31,7 +31,7 @@ fun PantallaAcercaDe() {
             "Comunidad de relatos cortos de terror y relatos.",
             textAlign = TextAlign.Center
         )
-        Text("Versión 1.4", color = MaterialTheme.colorScheme.primary)
+        Text("¡Versión 1.5!", color = MaterialTheme.colorScheme.primary)
         Text(
             "Daniel Torres Moreno\n2º DAM · IES Virgen del Carmen",
             color = Color.Gray,

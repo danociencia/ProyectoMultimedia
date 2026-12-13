@@ -14,7 +14,10 @@ class RelatosViewModel : ViewModel() {
         private set
 
     init {
-        uiState = uiState.copy(relatos = RelatoRepository.getRelatos())
+        uiState = uiState.copy(
+            relatos = RelatoRepository.getRelatos(),
+            relatosComunidad = RelatoRepository.getRelatosComunidad()
+        )
     }
 
     fun onAnadirClick() {

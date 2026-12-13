@@ -2,6 +2,7 @@ package com.example.spookbites.interfaz
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -17,6 +18,7 @@ data class Seccion(
 val seccionesMenu = listOf(
     Seccion(Rutas.INICIO, "Inicio", Icons.Default.Home),
     Seccion(Rutas.MIS_RELATOS, "Mis relatos", Icons.AutoMirrored.Filled.List),
+    Seccion(Rutas.COMUNIDAD, "Comunidad", Icons.Default.Face),
     Seccion(Rutas.ACERCA_DE, "Acerca de", Icons.Default.Info)
 )
 

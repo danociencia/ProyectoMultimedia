@@ -59,6 +59,7 @@ fun AppPantallas(
 
     val titulo = when (destino?.route) {
         Rutas.MIS_RELATOS -> "Mis relatos"
+        Rutas.COMUNIDAD -> "Comunidad"
         Rutas.ACERCA_DE -> "Acerca de"
         Rutas.DETALLE -> "Relato"
         else -> "Spookbites"
@@ -115,8 +116,9 @@ fun AppPantallas(
                         onVolver = { navController.navigateUp() },
                         onEscribir = { viewModel.onAnadirClick() },
                         onRelatoAzar = {
-                            if (uiState.relatos.isNotEmpty()) {
-                                navController.navigate(Rutas.detalle(uiState.relatos.random().id))
+                            if (uiState.relatosComunidad.isNotEmpty()) {
+                                val relato = uiState.relatosComunidad.random()
+                                navController.navigate(Rutas.detalle(relato.id, editable = false))
                             }
                         },
                         onAcercaDe = { navController.irASeccion(Rutas.ACERCA_DE) },
@@ -219,15 +221,30 @@ fun AppPantallas(
 
                     composable(Rutas.INICIO) {
                         PantallaInicio(
-                            relatos = uiState.relatos,
-                            onRelatoClick = { relato -> navController.navigate(Rutas.detalle(relato.id)) }
+                            relatos = uiState.relatosComunidad,
+                            onRelatoClick = { relato ->
+                                navController.navigate(Rutas.detalle(relato.id, editable = false))
+                            }
                         )
                     }
 
                     composable(Rutas.MIS_RELATOS) {
                         PantallaPrincipal(
                             relatos = uiState.relatos,
-                            onRelatoClick = { relato -> navController.navigate(Rutas.detalle(relato.id)) }
+                            aviso = null,
+                            onRelatoClick = { relato ->
+                                navController.navigate(Rutas.detalle(relato.id, editable = true))
+                            }
+                        )
+                    }
+
+                    composable(Rutas.COMUNIDAD) {
+                        PantallaPrincipal(
+                            relatos = uiState.relatosComunidad,
+                            aviso = "Relatos de la comunidad, iguales para todos los usuarios. Solo se pueden leer.",
+                            onRelatoClick = { relato ->
+                                navController.navigate(Rutas.detalle(relato.id, editable = false))
+                            }
                         )
                     }
 
@@ -237,13 +254,18 @@ fun AppPantallas(
 
                     composable(
                         route = Rutas.DETALLE,
-                        arguments = listOf(navArgument("relatoId") { type = NavType.StringType })
+                        arguments = listOf(
+                            navArgument("relatoId") { type = NavType.StringType },
+                            navArgument("editable") { type = NavType.BoolType }
+                        )
                     ) { backStackEntry ->
                         val relatoId = backStackEntry.arguments?.getString("relatoId")
-                        val relato = uiState.relatos.find { it.id == relatoId }
+                        val editable = backStackEntry.arguments?.getBoolean("editable") ?: false
+                        val relato = (uiState.relatos + uiState.relatosComunidad).find { it.id == relatoId }
                         if (relato != null) {
                             PantallaDetalle(
                                 relato = relato,
+                                editable = editable,
                                 onEditar = { viewModel.onEditarClick(relato) },
                                 onBorrar = { viewModel.onBorrarClick(relato) }
                             )
