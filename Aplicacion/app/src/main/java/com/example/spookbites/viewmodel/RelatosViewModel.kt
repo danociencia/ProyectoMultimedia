@@ -17,14 +17,6 @@ class RelatosViewModel : ViewModel() {
         uiState = uiState.copy(relatos = RelatoRepository.getRelatos())
     }
 
-    fun onRelatoClick(relato: Relato) {
-        uiState = uiState.copy(idSeleccionado = relato.id)
-    }
-
-    fun onVolver() {
-        uiState = uiState.copy(idSeleccionado = null)
-    }
-
     fun onAnadirClick() {
         uiState = uiState.copy(dialogoAltaAbierto = true)
     }
@@ -76,7 +68,6 @@ class RelatosViewModel : ViewModel() {
         uiState = uiState.copy(
             relatos = RelatoRepository.getRelatos(),
             relatoABorrar = null,
-            idSeleccionado = null,
             mensaje = "Relato '${relato.titulo}' eliminado"
         )
     }

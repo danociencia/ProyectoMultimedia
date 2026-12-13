@@ -15,27 +15,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,14 +39,10 @@ import com.example.spookbites.datos.RelatoRepository
 import com.example.spookbites.model.Relato
 import com.example.spookbites.model.TipoRelato
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaPrincipal(
     relatos: List<Relato>,
-    snackbarHostState: SnackbarHostState,
-    onRelatoClick: (Relato) -> Unit,
-    onAnadirClick: () -> Unit,
-    onCerrarSesion: () -> Unit
+    onRelatoClick: (Relato) -> Unit
 ) {
     var filtro by rememberSaveable { mutableStateOf("Todas") }
 
@@ -67,53 +52,26 @@ fun PantallaPrincipal(
         else -> relatos
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Spookbites", style = MaterialTheme.typography.titleLarge) },
-                navigationIcon = {
-                    IconButton(onClick = {}) {
-                        Icon(Icons.Default.Menu, contentDescription = "Menú")
-                    }
-                },
-                actions = {
-                    IconButton(onClick = onCerrarSesion) {
-                        Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Cerrar sesión")
-                    }
-                }
-            )
-        },
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = onAnadirClick,
-                containerColor = MaterialTheme.colorScheme.primary
-            ) {
-                Icon(Icons.Default.Add, contentDescription = "Escribir relato")
-            }
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { paddingValues ->
-        Column(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
-            Row(
-                modifier = Modifier.padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                listOf("Todas", "Relatos", "Una línea").forEach { opcion ->
-                    FilterChip(
-                        selected = filtro == opcion,
-                        onClick = { filtro = opcion },
-                        label = { Text(opcion) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.primary,
-                            selectedLabelColor = MaterialTheme.colorScheme.background
-                        )
+    Column(modifier = Modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            listOf("Todas", "Relatos", "Una línea").forEach { opcion ->
+                FilterChip(
+                    selected = filtro == opcion,
+                    onClick = { filtro = opcion },
+                    label = { Text(opcion) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = MaterialTheme.colorScheme.background
                     )
-                }
+                )
             }
-            LazyColumn(contentPadding = PaddingValues(bottom = 80.dp)) {
-                items(relatosFiltrados, key = { it.id }) { relato ->
-                    RelatoCard(relato = relato, onClick = { onRelatoClick(relato) })
-                }
+        }
+        LazyColumn(contentPadding = PaddingValues(bottom = 80.dp)) {
+            items(relatosFiltrados, key = { it.id }) { relato ->
+                RelatoCard(relato = relato, onClick = { onRelatoClick(relato) })
             }
         }
     }
@@ -163,9 +121,6 @@ fun RelatoCard(relato: Relato, onClick: () -> Unit) {
 fun PantallaPrincipalPreview() {
     PantallaPrincipal(
         relatos = RelatoRepository.getRelatos(),
-        snackbarHostState = remember { SnackbarHostState() },
-        onRelatoClick = {},
-        onAnadirClick = {},
-        onCerrarSesion = {}
+        onRelatoClick = {}
     )
 }

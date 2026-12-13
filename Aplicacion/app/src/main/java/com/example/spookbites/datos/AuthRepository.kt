@@ -12,6 +12,8 @@ object AuthRepository {
 
     fun haySesion(): Boolean = auth.currentUser != null
 
+    fun emailActual(): String? = auth.currentUser?.email
+
     fun registrar(email: String, password: String, onResultado: (String?) -> Unit) {
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener { task ->
